@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import "./App.css";
-import { decodeTodoStruct, type Task } from "./decode";
+import { decodeTodoStruct } from "./decode";
 import abi from "./abi.json";
 import { encodeFunctionData } from "viem";
 
@@ -8,9 +8,11 @@ type TByte = `0x${string}`;
 
 export interface EthereumProvider {
   request: (args: { method: string; params?: unknown[] }) => Promise<unknown>;
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
   on?: (eventName: string, listener: (...args: any[]) => void) => void;
   removeListener?: (
     eventName: string,
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
     listener: (...args: any[]) => void
   ) => void;
   isMetaMask?: boolean;
